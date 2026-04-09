@@ -1,0 +1,182 @@
+SECTION A
+
+1.
+
+SQL Query:
+SELECT * FROM DEPOSIT;
+
+Output:
+ACTNO CNAME   BNAME       AMOUNT   ADATE
+100   ANIL    VRCE        1000.00  01-MAR-95
+101   SUNIL   AJNI        5000.00  04-JAN-96
+102   MEHUL   KAROLBAGH   3500.00  17-NOV-95
+104   MADHURI CHANDI      1200.00  17-DEC-95
+105   PRMOD   M G ROAD    3000.00  27-MAR-96
+106   SANDIP  ANDHERI     2000.00  31-MAR-96
+107   SHIVANI VIRAR       1000.00  05-SEP-95
+108   KRANTI  NEHRU PLACE 5000.00  02-JUL-95
+109   MINU    POWAI       7000.00  10-AUG-95
+
+2.
+
+SQL Query:
+SELECT ACTNO, AMOUNT FROM DEPOSIT;
+
+Output:
+ACTNO AMOUNT
+100   1000.00
+101   5000.00
+102   3500.00
+104   1200.00
+105   3000.00
+106   2000.00
+107   1000.00
+108   5000.00
+109   7000.00
+
+3.
+
+SQL Query:
+SELECT CNAME FROM CUSTOMERS WHERE CITY = 'BOMBAY';
+
+Output:
+CNAME
+SHIVANI
+KRANTI
+NAREN
+
+4.
+
+SQL Query:
+SELECT * FROM item_master WHERE PRICE > 500;
+
+Output:
+ID NAME         TYPE     PRICE QUALITY   ITEM_PACK_DATE
+I2 Kajukatri    Mithai   1000  Verygood  15-JAN-2016
+I5 Vanilla_cack Bakery   2000  Good      01-JAN-2016
+
+5.
+
+SQL Query:
+SELECT DISTINCT CITY FROM Cust_master;
+
+Output:
+CITY
+Ahmedabad
+Banaras
+Mumbai
+Delhi
+
+SECTION B
+
+6.
+
+SQL Query:
+SELECT CNAME FROM DEPOSIT WHERE AMOUNT > 4000;
+
+Output:
+CNAME
+SUNIL
+KRANTI
+MINU
+
+7.
+
+SQL Query:
+SELECT * FROM EMPLOYEE WHERE EMP_NAME LIKE 'A%';
+
+Output:
+EMP_NO EMP_NAME EMP_SAL EMP_COMM DEPT_NO
+103    Adama    1100    0        20
+104    Aman     3000    NULL     15
+105    Anita    5000    5000     10
+107    Anamika  2975    NULL     30
+
+8.
+
+SQL Query:
+SELECT EMP_NAME AS Employee_Name, EMP_SAL FROM EMPLOYEE WHERE DEPT_NO = 20;
+
+Output:
+Employee_Name EMP_SAL
+Smith         800
+Adama         1100
+
+9.
+
+SQL Query:
+SELECT * FROM JOB WHERE MIN_SAL > 4000;
+
+Output:
+JOB_ID JOB_NAME          MIN_SAL MAX_SAL
+MK_MGR Marketing Manager 9000    15000
+FI_MGR Finance Manager   8200    12000
+FI_ACC Account           4200    9000
+LEC    Lecturer          6000    17000
+
+10.
+
+SQL Query:
+SELECT A_NO, AMOUNT FROM DEPOSIT WHERE DATE BETWEEN '01-JAN-06' AND '25-JUL-06';
+
+Output:
+A_NO AMOUNT
+101  7000
+102  5000
+103  6500
+
+SECTION C
+
+11.
+
+(a) SQL Query:
+UPDATE item_master SET QUALITY = 'Verygood' WHERE QUALITY = 'Good';
+
+(b) SQL Query:
+DELETE FROM item_master WHERE PRICE = 50;
+
+12.
+
+(a) SQL Query:
+UPDATE Cust_master SET ADDRESS1 = 'CG Road' WHERE CUST_NAME = 'Priya';
+
+(b) SQL Query:
+DELETE FROM Cust_master WHERE PH_NO = '7898452034';
+
+13.
+
+(a) SQL Query:
+UPDATE Person SET CITY = 'Kolkata' WHERE FNAME = 'Sandip';
+
+(b) SQL Query:
+SELECT * FROM Person WHERE SALARY > 6000;
+
+Output:
+PERSON_ID FNAME  LNAME     CITY     SALARY
+1         Sneha  Sheth     Rajkot   10000
+3         Riya   Gajar     Pune     8000
+5         Alpesh Prajapati Mumbai   20000
+
+14.
+
+(a) SQL Query:
+SELECT * FROM Bank_Branch ORDER BY BRANCH_NAME;
+
+(b) SQL Query:
+SELECT BRANCH_NAME, BRANCH_ADDRESS, BRANCH_CITY FROM Bank_Branch;
+
+15.
+
+(a) SQL Query:
+SELECT SUM(AMOUNT) AS Total_Deposit FROM DEPOSIT;
+
+Output:
+Total_Deposit
+28700.00
+
+(b) SQL Query:
+SELECT COUNT(*) AS Total_Customers FROM CUSTOMERS;
+
+Output:
+Total_Customers
+10
